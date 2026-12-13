@@ -1,0 +1,21 @@
+# AIDLC runtime state
+.pi/teams/
+.pi/runs/
+.pi/worktrees/
+
+# Workflow artifacts (uncomment to keep design docs out of git)
+# aidlc-docs/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Dependencies / build output
+node_modules/
+dist/
+build/
+__pycache__/
+*.pyc
+target/
+.venv/
