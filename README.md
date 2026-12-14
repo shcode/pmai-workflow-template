@@ -3,10 +3,16 @@
 A clean repository to start a new project with the **AI-DLC** workflow, for
 [pi](https://github.com/mariozechner/pi) coding agents.
 
-The 19 AIDLC skills are already vendored in `.pi/skills/`, the `pmai-qna`
-extension in `.pi/extensions/` (it registers the `questionnaire` tool), and
-`AGENTS.md` contains the trigger rules — so the workflow works immediately after
-cloning.
+The 19 AIDLC skills are already vendored in `.pi/skills/` and `AGENTS.md`
+contains the trigger rules — so the workflow works immediately after cloning.
+
+The `questionnaire` tool (structured multiple-choice questions) is an
+*extension*, and extensions are installed per machine, not per project: pmai
+provisions it in the shared pi home for every board session. For a plain
+checkout, install the same file once with
+`cp pmai-qna.ts ~/.pi/agent/extensions/` — do not vendor it here, because pi
+loads project and global extensions together and refuses to start when a tool
+name is registered twice.
 
 ## What is inside
 
@@ -14,10 +20,6 @@ cloning.
 AGENTS.md          # AIDLC trigger rules (workflow-owned — do not edit)
 GOAL.md            # Project goal — blank; inception fills it (via a questionnaire)
 .pi/skills/        # 19 AIDLC skills (orchestrator + stages)
-.pi/extensions/    # pmai-qna.ts — the `questionnaire` tool for structured
-                     # multiple-choice questions (pi loads project-local
-                     # extensions only after the project is trusted; pmai also
-                     # installs the same file globally for its board sessions)
 aidlc-docs/        # Generated workflow artifacts (state, progress, audit, designs)
 ```
 
