@@ -4,8 +4,8 @@ This project uses the **AI-Driven Development Life Cycle** (AIDLC).
 
 ## Rules
 
-- Read `GOAL.md` (project goal, constraints, and key decisions) before planning or writing code. If it is empty, the workflow fills it after the execution plan is approved.
-- When you need answers from the user, use the `ask_user_question` tool from `.pi/extensions/ask-user-question/` (structured options) instead of plain-text questions, when it is available.
+- Read `GOAL.md` (project goal, constraints, and key decisions) before planning or writing code. If it is empty, inception fills it at the end of the phase, after a questionnaire.
+- When you need answers from the user, use the structured question tool — `questionnaire` (registered by `.pi/extensions/pmai-qna.ts`), or `ask_user_question` when your harness provides that name — instead of plain-text questions.
 - For ANY software development task (coding, building, implementing, fixing), load the **`aidlc-orchestrator`** skill first — pi: `/skill:aidlc-orchestrator`; other agents: read `aidlc-orchestrator/SKILL.md` from the skills directory.
 - For simple questions, explanations, or non-dev tasks, respond normally — do NOT load AIDLC.
 - If `aidlc-docs/aidlc-state.md` exists, this is a **resume** — read it and present the Welcome Back prompt immediately, regardless of what the user says.

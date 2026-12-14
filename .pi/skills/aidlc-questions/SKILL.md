@@ -3,7 +3,8 @@ name: aidlc-questions
 description: >
   Question format, answer validation, and contradiction detection for AIDLC stages.
   Load when a stage needs to ask clarifying questions. Covers file-based [Answer]: tags,
-  ask_user_question tool (pi), compact answers summaries, and ambiguity resolution.
+  the structured question tool (`questionnaire` in pmai, `ask_user_question` when the
+  harness provides that name), compact answers summaries, and ambiguity resolution.
   Loaded once, cached for session.
 ---
 
@@ -15,7 +16,7 @@ Load this skill when a stage needs to present clarifying questions to the user.
 
 ## Delivery Method: Hybrid
 
-Use **`ask_user_question` tool** when ALL conditions met:
+Use the **structured question tool** when ALL conditions met:
 - ≤4 questions in the batch
 - Each question has 2–4 clear, predefined options
 - No free-text / "Other" answer needed
@@ -30,6 +31,9 @@ Fall back to **file-based `[Answer]:`** when ANY applies:
 **Mix both**: Use tool for structured subset first, then file/chat for open-ended remainder.
 
 ### ask_user_question Usage
+
+In pmai the same parameters are exposed as `questionnaire`; use whichever name
+the harness registers.
 
 ```
 ask_user_question({

@@ -3,18 +3,21 @@
 A clean repository to start a new project with the **AI-DLC** workflow, for
 [pi](https://github.com/mariozechner/pi) coding agents.
 
-The 19 AIDLC skills are already vendored in `.pi/skills/`, the
-`ask-user-question` extension in `.pi/extensions/`, and `AGENTS.md` contains the
-trigger rules — so the workflow works immediately after cloning.
+The 19 AIDLC skills are already vendored in `.pi/skills/`, the `pmai-qna`
+extension in `.pi/extensions/` (it registers the `questionnaire` tool), and
+`AGENTS.md` contains the trigger rules — so the workflow works immediately after
+cloning.
 
 ## What is inside
 
 ```
 AGENTS.md          # AIDLC trigger rules (workflow-owned — do not edit)
-GOAL.md            # Project goal — blank; the workflow fills it after plan approval
+GOAL.md            # Project goal — blank; inception fills it (via a questionnaire)
 .pi/skills/        # 19 AIDLC skills (orchestrator + stages)
-.pi/extensions/    # ask-user-question — structured multiple-choice questions
-                     # (pi loads project-local extensions after the project is trusted)
+.pi/extensions/    # pmai-qna.ts — the `questionnaire` tool for structured
+                     # multiple-choice questions (pi loads project-local
+                     # extensions only after the project is trusted; pmai also
+                     # installs the same file globally for its board sessions)
 aidlc-docs/        # Generated workflow artifacts (state, progress, audit, designs)
 ```
 
@@ -31,8 +34,8 @@ Or press **Use this template** on GitHub.
 Then:
 
 1. Optionally fill in `GOAL.md` — summary, requirements, constraints, success
-   criteria. Leave it blank and the workflow writes it after you approve the
-   execution plan.
+   criteria. Leave it blank and the workflow fills it at the end of inception,
+   after a short questionnaire.
 2. Replace this README with your project's README.
 3. Start pi and describe the work:
 
@@ -52,14 +55,18 @@ If `aidlc-docs/aidlc-state.md` exists, the session resumes where it left off
 
 ## Updating the workflow
 
-Copy `.pi/skills/` and `.pi/extensions/` from a newer
-[pi-workflows](https://github.com/shcode/pi-workflow) checkout:
+This repository **is** the canonical source of the skills. Products that embed
+the workflow (pmai) clone it read-only and copy `.pi/skills/` into the project,
+so update here first and let consumers pick the change up on their next
+materialisation:
 
 ```bash
-rsync -a --delete <pi-workflows-checkout>/.pi/skills/ .pi/skills/
+rsync -a --delete <this-repo>/.pi/skills/ .pi/skills/
+cp <this-repo>/AGENTS.md AGENTS.md   # only if your copy is unmodified
 ```
 
-Keep `AGENTS.md` in sync with `template/AGENTS.md` from that checkout.
+Use a version tag for consumers that pin (pmai shows the board's template
+version and offers an update when a newer tag exists).
 
 ## Git notes
 
